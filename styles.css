@@ -54,7 +54,7 @@ svg {
   gap: 24px;
   min-height: 74px;
   padding: 14px clamp(18px, 5vw, 72px);
-  background: rgba(244, 240, 232, 0.9);
+  background: color-mix(in srgb, var(--bg) 92%, white);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(18px);
 }
@@ -123,6 +123,7 @@ svg {
   padding: 13px 18px;
   border: 0;
   cursor: pointer;
+  text-align: center;
 }
 
 .button:hover,
@@ -369,7 +370,7 @@ svg {
 }
 
 .section {
-  padding: clamp(66px, 10vw, 120px) clamp(18px, 5vw, 72px);
+  padding: clamp(62px, 9vw, 110px) clamp(18px, 5vw, 72px);
 }
 
 .section-tight {
@@ -417,7 +418,7 @@ svg {
 .service-card,
 .price-card,
 .review-card {
-  padding: 24px;
+  padding: clamp(20px, 3vw, 26px);
 }
 
 .service-icon {
@@ -868,7 +869,8 @@ svg {
   }
 
   .hero {
-    padding-top: 44px;
+    padding-top: 38px;
+    padding-bottom: 34px;
   }
 
   .hero h1 {
@@ -880,7 +882,20 @@ svg {
   }
 
   .shine-card {
-    min-height: 330px;
+    min-height: 310px;
+  }
+
+  .section {
+    padding-top: 54px;
+    padding-bottom: 54px;
+  }
+
+  .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .contact-form {
+    padding: 22px;
   }
 
   .wheel {

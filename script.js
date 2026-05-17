@@ -1,10 +1,10 @@
 const siteConfig = {
   businessName: "Prime Shine Detailing",
   slogan: "Luxury auto detailing with precise correction, refined interiors, and protection that lasts.",
-  phoneDisplay: "(217) 555-0184",
-  phoneHref: "+12175550184",
+  phoneDisplay: "(918) 555-0184",
+  phoneHref: "+19185550184",
   email: "schedule@primeshinedetailing.com",
-  location: "2148 Wabash Avenue, Springfield area",
+  location: "4812 S Peoria Avenue, Tulsa, OK 74105",
   hours: "Mon-Fri, 8:00 AM - 6:00 PM; Sat, 9:00 AM - 4:00 PM",
   bookingLink: "#contact",
   colors: {
@@ -16,9 +16,9 @@ const siteConfig = {
     accent: "#c99a42"
   },
   about:
-    "Prime Shine Detailing helps Springfield drivers protect their investment and enjoy a vehicle that feels fresh again. Every appointment starts with a careful inspection, a clear service plan, and professional products matched to your paint, interior, and schedule.",
+    "Prime Shine Detailing helps Tulsa drivers protect their investment and enjoy a vehicle that feels fresh again. Every appointment starts with a careful inspection, a clear service plan, and professional products matched to your paint, interior, and schedule.",
   footerText:
-    "Luxury auto detailing in Central Illinois for daily drivers, weekend vehicles, and professional fleets.",
+    "Luxury auto detailing in Tulsa, Oklahoma for daily drivers, weekend vehicles, and professional fleets.",
   services: [
     {
       icon: "01",
@@ -247,11 +247,26 @@ function initSite(config) {
   setLink(".hero-actions [data-phone-link]", `tel:${config.phoneHref}`, `Call ${config.phoneDisplay}`);
   setLink("[data-email-link]", `mailto:${config.email}`);
   setLink("[data-booking-link]", config.bookingLink);
+  setupContactForm(config);
   renderServices(config.services);
   renderPackages(config.packages);
   renderReviews(config.reviews);
   renderFaqs(config.faqs);
   setupBookingScroll();
+}
+
+function setupContactForm(config) {
+  const form = document.querySelector(".contact-form");
+  if (!form) {
+    return;
+  }
+  form.action = `mailto:${config.email}`;
+  form.addEventListener("submit", () => {
+    const button = form.querySelector("button[type='submit']");
+    if (button) {
+      button.textContent = "Opening Email";
+    }
+  });
 }
 
 function setupBookingScroll() {
